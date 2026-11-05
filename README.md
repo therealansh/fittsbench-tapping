@@ -23,8 +23,8 @@ if you want to retain its `tapping-six.vercel.app` address.
 
 1. Deploy and verify the version label.
 2. Run one observed **Equipment / instruction pilot** on a real phone using
-   one hand and that hand's thumb, and one seated trackpad pilot. Keep the
-   default Pilot purpose. These are equipment checks, not replacement records.
+   one hand and that hand's thumb, and one seated trackpad pilot. Select Pilot
+   explicitly for these equipment checks. Study session is the default.
 3. Use anonymous participant codes. Reuse a person's code across devices or
    repeat sessions. Do not enter their name. Confirm consent and calibrate
    against the short edge of a standard card separately on each device.
@@ -39,7 +39,7 @@ if you want to retain its `tapping-six.vercel.app` address.
    Preserve misses and slow attempts. Download each original JSON and send it
    to Ansh along with any observed confusion, interruption or layout issue.
 7. Inspect the two pilot exports before choosing the next collection batch.
-   Switch purpose to **Study session** only after that check. Keep all six
+   Use the default **Study session** for subsequent study collection. Keep all six
    original legacy JSONs; no blanket recollection or relabeling is required.
 
 Phone-size browser emulation cannot verify card calibration or real touch

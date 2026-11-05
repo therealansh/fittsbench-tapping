@@ -20,7 +20,7 @@ function collector(device = 'phone') {
     if (nodes[id]) return nodes[id];
     const handlers = {};
     return nodes[id] = {
-      value:id === 'calibration' ? '300' : id === 'purpose' ? 'pilot' : '',
+      value:id === 'calibration' ? '300' : id === 'purpose' ? html.match(/<select id="purpose"><option value="([^"]+)"/)[1] : '',
       style:{}, hidden:false, checked:false, disabled:false, attributes:{},
       clientWidth:760, clientHeight:340, parentElement:{clientWidth:760},
       classList:{toggle() {}, add() {}, remove() {}},
@@ -73,7 +73,7 @@ function collector(device = 'phone') {
 }
 
 if (process.argv.includes('--fixture')) {
-  const c=collector(); c.begin(); c.practice(); c.recorded();
+  const c=collector(); c.element('purpose').value='pilot'; c.begin(); c.practice(); c.recorded();
   process.stdout.write(JSON.stringify(c.complete()));
 } else {
   let count=0;
@@ -116,7 +116,7 @@ if (process.argv.includes('--fixture')) {
   test('six blocks export exactly 90 ordered attempts, six recorded starts and version metadata', () => {
     const c=collector(); c.begin(); c.practice(); c.recorded(); const data=c.complete();
     assert.equal(data.schema_version,2); assert.equal(data.collector_version,'2.0.0');
-    assert.equal(data.protocol_version,'alternating-attempts-v2'); assert.equal(data.collection_purpose,'pilot');
+    assert.equal(data.protocol_version,'alternating-attempts-v2'); assert.equal(data.collection_purpose,'study');
     assert.equal(data.complete,true); assert.equal(data.trials.length,90); assert.equal(data.practice_trials.length,6);
     assert.equal(data.block_starts.filter(s=>s.phase==='recorded').length,6);
     for (const cond of data.condition_order) {
@@ -124,6 +124,10 @@ if (process.argv.includes('--fixture')) {
       assert.deepEqual(rows.map(t=>t.trial_index),Array.from({length:15},(_,i)=>i+1));
       assert(rows.every(t=>t.time_ms===250 && t.hit));
     }
+  });
+  test('pilot remains available when explicitly selected', () => {
+    const c=collector(); c.element('purpose').value='pilot'; c.begin(); c.practice(); c.recorded();
+    assert.equal(c.complete().collection_purpose,'pilot');
   });
   test('long interruptions are retained and linked to the affected interval', () => {
     const c=collector(); c.begin(); c.practice(); c.recorded(); c.press();
